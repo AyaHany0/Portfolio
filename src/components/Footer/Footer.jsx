@@ -2,30 +2,65 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "../../assets/logo.png";
+import { siteConfig } from "@/lib/site";
+import { localePath } from "@/i18n/config";
 
-export default function Footer() {
+const links = ["works", "about", "services", "credentials", "contact"];
+
+const linkClass = "text-darkWhite transition-colors hover:text-white";
+
+export default function Footer({ locale, t }) {
   return (
-    <footer className=" text-center p-4 text-white font-medium md:text-base text-sm mt-10 flex flex-col space-y-10">
-      <div className="flex flex-col justify-between items-center space-y-10">
-        <Image src={logo} alt="Aya's logo" className="w-[100px] h-auto" />
-        <ul className="text-primary flex justify-between items-center space-x-10">
-          <li>
-            <Link href="/">HOME</Link>
-          </li>
-          <li>
-            <Link href="/about">ABOUT</Link>
-          </li>
-          <li>
-            <Link href="/works">WORKS</Link>
-          </li>
-          <li>
-            <Link href="/contact">CONTACT</Link>
-          </li>
+    <footer className="mt-24 border-t border-border">
+      <div className="page-shell flex flex-col gap-10 py-12 md:flex-row md:justify-between">
+        <div className="space-y-4">
+          <Image
+            src={logo}
+            alt={t.common.logoAlt}
+            className="h-auto w-[100px]"
+          />
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className={`block ${linkClass}`}
+          >
+            {siteConfig.email}
+          </a>
+        </div>
+        <nav aria-label={t.nav.footer}>
+          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+            {links.map((key) => (
+              <li key={key}>
+                <Link
+                  href={localePath(locale, `/${key}`)}
+                  className={linkClass}
+                >
+                  {t.nav[key]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul className="flex gap-8">
+          {[
+            ["GitHub", siteConfig.github],
+            ["LinkedIn", siteConfig.linkedin],
+          ].map(([label, href]) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                {label}
+                <span className="sr-only"> ({t.common.newTab})</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
-      <p className="text-sm md:text-base text-primary">
-        &copy; {new Date().getFullYear()} All rights reserved by
-        <span className="text-secondary ms-1">Aya Hany</span>
+      <p className="page-shell pb-8 text-sm text-primary">
+        &copy; {new Date().getFullYear()} {t.name}
       </p>
     </footer>
   );

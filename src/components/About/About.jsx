@@ -8,6 +8,7 @@ import InterfaceServices from "../Home/smallComp/InterfaceServices";
 import InterfaceComp from "../Home/smallComp/InterfaceComp";
 import signature from "../../assets/signature.png";
 import Reveal from "../Reveal/Reveal";
+import { getDictionary } from "@/i18n/dictionaries";
 
 // The profile and summary cards are above the fold and their reveal was triggered
 // off the page container, so it fired on load. That reveal is gone: with GSAP
@@ -38,17 +39,27 @@ const revealGroups = [
   },
 ];
 
-export default function About() {
+/** Dates, title and place, for a job or a course. */
+function Entry({ entry: [date, title, place] }) {
   return (
-    <Reveal
-      groups={revealGroups}
-      className="xl:max-w-6xl lg:max-w-4xl md:max-w-3xl max-w-md mx-auto p-4 space-y-5"
-    >
+    <div>
+      <p className="text-primary">{date}</p>
+      <h3 className="text-lg">{title}</h3>
+      <p className="text-primary">{place}</p>
+    </div>
+  );
+}
+
+export default function About({ locale }) {
+  const t = getDictionary(locale);
+
+  return (
+    <Reveal groups={revealGroups} className="page-shell space-y-5 py-10">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 justify-between">
         <div className="com-card col-span-1">
           <Image
             src={profile}
-            alt="Aya Hany"
+            alt={t.name}
             className=" h-full object-cover bg-card-blue rounded-2xl text-center"
             priority
           />
@@ -57,7 +68,9 @@ export default function About() {
         <div className="text-center space-y-3 col-span-2">
           <div className="flex gap-3 justify-between items-center">
             <Image src={star} alt="" />
-            <h1 className="lg:text-7xl text-4xl font-semibold">SELF-SUMMARY</h1>
+            <h1 className="lg:text-7xl text-4xl font-semibold">
+              {t.about.title}
+            </h1>
             <Image src={star} alt="" />
           </div>
           <div className="com-card items-center  ">
@@ -66,15 +79,10 @@ export default function About() {
             </div>
 
             <div className="flex justify-between items-end mt-6">
-              <div className="text-4xl font-semibold text-start space-y-3 p-5">
-                <h2>Aya Hany</h2>
-                <p className="text-base text-primary  pe-10">
-                  I&apos;m a front-end developer from Egypt with a focus on
-                  creating
-                  engaging, user-friendly web experiences. Skilled in HTML, CSS,
-                  JavaScript, and React, I combine functionality with aesthetics
-                  to deliver solutions that are both visually appealing and
-                  highly functional.
+              <div className="font-heading text-4xl font-semibold text-start space-y-3 p-5">
+                <h2>{t.name}</h2>
+                <p className="font-body text-base font-normal leading-relaxed text-darkWhite md:pe-10">
+                  {t.about.bio}
                 </p>
               </div>
             </div>
@@ -83,53 +91,37 @@ export default function About() {
       </div>
 
       <div className="row2 grid grid-cols-1 md:grid-cols-2 justify-between gap-5 text-start">
-        <div className="animate-mid flex flex-col gap-5  justify-center com-card">
-          <h2>EXPERIENCE</h2>
-          <div>
-            <h3 className="text-primary">Aug 2024 - Nov 2024</h3>
-            <p className="text-lg "> Front-End developer </p>
-            <span className="text-primary">Web Masters</span>
-          </div>
-               <div>
-            <h3 className="text-primary">March 2025 - Present</h3>
-            <p className="text-lg "> Front-End developer </p>
-            <span className="text-primary">Mdarj</span>
-          </div>
+        <div className="animate-mid flex flex-col gap-5 com-card">
+          <h2 className="font-heading font-semibold text-xl">
+            {t.about.experience}
+          </h2>
+          {t.about.jobs.map((entry) => (
+            <Entry key={entry[0]} entry={entry} />
+          ))}
         </div>
         <div className="animate-mid flex flex-col gap-5 com-card">
-          <h2>EDUCATION</h2>
-          <div>
-            <h3 className="text-primary">Aug 2018 - May 2022</h3>
-            <p className="text-lg ">
-              Bachelor of Education, Computer Science Department
-            </p>
-            <span className="text-primary"> Kafr El-Sheikh University</span>
-          </div>
-          <div>
-            <h3 className="text-primary">Dec 2023 - May 2024</h3>
-            <p className="text-lg ">Programming Fundamentals diploma</p>
-            <span className="text-primary"> Route IT training center</span>
-          </div>
-          <div>
-            <h3 className="text-primary">Mar 2024 - Aug 2025</h3>
-            <p className="text-lg "> Frontend Web Development</p>
-            <span className="text-primary"> Route IT training center</span>
-          </div>
+          <h2 className="font-heading font-semibold text-xl">
+            {t.about.education}
+          </h2>
+          {t.about.studies.map((entry) => (
+            <Entry key={entry[0]} entry={entry} />
+          ))}
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 row3 ">
         <div className="animate-late  com-card col-span-1  xl:col-span-1 group">
-          <InterfaceConnect />
+          <InterfaceConnect t={t.cards} />
           <div className="shine-effect"></div>
         </div>
         <div className="animate-late  com-card col-span-1 md:col-span-1 xl:col-span-2  h-full group">
-          <InterfaceServices />
+          <InterfaceServices locale={locale} t={t.cards} />
           <div className="shine-effect"></div>
         </div>
         <div className="animate-late com-card col-span-1 md:col-span-2 xl:col-span-1 group">
           <InterfaceComp
-            title="credentials"
-            about="MORE ABOUT ME"
+            title={t.cards.credentials}
+            locale={locale}
+            about={t.cards.credentialsKicker}
             path="credentials"
             img={signature}
           />

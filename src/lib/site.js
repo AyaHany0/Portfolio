@@ -1,18 +1,35 @@
+import { localePath } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+
 // Single source of truth for absolute URLs and identity used by metadata,
 // the sitemap, robots and the JSON-LD graph.
 export const siteConfig = {
   url: "https://portfolio-nu-eight-29.vercel.app",
   name: "Aya Hany",
   handle: "@ayah28603",
-  siteName: "Aya's Portfolio",
   jobTitle: "Front-End Developer",
-  description:
-    "Portfolio of Aya Hany, a front-end developer from Egypt building engaging, user-friendly web experiences with React, Next.js and Tailwind CSS.",
-  locale: "en_US",
   country: "Egypt",
   github: "https://github.com/AyaHany0",
   linkedin: "https://www.linkedin.com/in/aya-hany-web-developer",
+  email: "ayah28603@gmail.com",
+  phone: "+201090944979",
+  phoneDisplay: "+20 109 094 4979",
+  cv: "/Aya-Hany-Frontend-Developer-CV.pdf",
 };
+
+const ogLocales = { en: "en_US", ar: "ar_EG" };
+
+/** Canonical and hreflang links, so search engines pair the two languages. */
+export function buildAlternates(locale, path) {
+  return {
+    canonical: localePath(locale, path),
+    languages: {
+      en: localePath("en", path),
+      ar: localePath("ar", path),
+      "x-default": localePath("en", path),
+    },
+  };
+}
 
 /**
  * Build a complete per-page metadata object.
@@ -23,7 +40,14 @@ export const siteConfig = {
  * page must restate the image and card, and this helper is the single place
  * that happens.
  */
-export function buildMetadata({ title, description, path, type = "website" }) {
+export function buildMetadata({
+  locale,
+  title,
+  description,
+  path,
+  type = "website",
+}) {
+  const { meta } = getDictionary(locale);
   const ogImage = {
     url: "/opengraph-image",
     width: 1200,
@@ -34,12 +58,12 @@ export function buildMetadata({ title, description, path, type = "website" }) {
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: buildAlternates(locale, path),
     openGraph: {
       type,
-      siteName: siteConfig.siteName,
-      locale: siteConfig.locale,
-      url: path,
+      siteName: meta.siteName,
+      locale: ogLocales[locale],
+      url: localePath(locale, path),
       title,
       description,
       images: [ogImage],
@@ -50,6 +74,15 @@ export function buildMetadata({ title, description, path, type = "website" }) {
       description,
       images: [ogImage],
     },
+  };
+}
+
+/** Metadata for a fixed page, whose title and description are in the dictionary. */
+export function pageMetadata(key, path, type) {
+  return async function generateMetadata({ params }) {
+    const { locale } = await params;
+    const [title, description] = getDictionary(locale).meta[key];
+    return buildMetadata({ locale, title, description, path, type });
   };
 }
 

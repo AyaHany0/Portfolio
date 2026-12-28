@@ -3,36 +3,43 @@ import Image from "next/image";
 import style from "./InfiniteScroll.module.css";
 import star from "../../../assets/star-2.png";
 
-const textBefore = "LATEST WORK AND ";
-const textHighlighted = "FEATURED";
-const repeatCount = 5;
+const tools = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "TanStack Query",
+  "ArcGIS Maps",
+  "SignalR",
+  "Node.js",
+  "PostgreSQL",
+  "Playwright",
+];
 
 // The marquee translates by -50%, which only loops seamlessly if the track is
-// two identical halves. It used to be ten items with the separator omitted after
-// the last one, so -50% landed mid-phrase and the loop visibly jumped. Building
-// one half and rendering it twice makes the seam exact.
-function MarqueeHalf({ prefix, hidden = false }) {
+// two identical halves, so one half is built and rendered twice.
+function MarqueeHalf({ hidden = false }) {
   return (
-    <div className={style.marqueeHalf} aria-hidden={hidden || undefined}>
-      {Array.from({ length: repeatCount }, (_, i) => (
-        <React.Fragment key={`${prefix}-${i}`}>
-          <span className="text-primary me-2">{textBefore}</span>
-          <span className="text-white">{textHighlighted}</span>
+    <ul className={style.marqueeHalf} aria-hidden={hidden || undefined}>
+      {tools.map((tool) => (
+        <li key={tool} className="flex items-center text-lg text-darkWhite">
+          {tool}
           <span className={style.separator}>
-            <Image src={star} alt="" className="w-100" />
+            <Image src={star} alt="" />
           </span>
-        </React.Fragment>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
 export default function InfiniteScroll() {
+  // Tool names are Latin, and the loop moves left in both languages.
   return (
-    <div className={style.scrollContainer}>
+    <div className={style.scrollContainer} dir="ltr">
       <div className={style.scrollContent}>
-        <MarqueeHalf prefix="a" />
-        <MarqueeHalf prefix="b" hidden />
+        <MarqueeHalf />
+        <MarqueeHalf hidden />
       </div>
     </div>
   );

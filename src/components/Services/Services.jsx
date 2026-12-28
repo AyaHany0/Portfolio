@@ -17,6 +17,7 @@ import WorkTogether from "../Home/smallComp/WorkTogether";
 import InterfaceComp from "../Home/smallComp/InterfaceComp";
 import signature from "../../assets/signature.png";
 import Reveal from "../Reveal/Reveal";
+import { getDictionary } from "@/i18n/dictionaries";
 
 import InterfaceConnect from "../Home/smallComp/InterfaceConnect";
 const revealGroups = [
@@ -68,78 +69,33 @@ const revealGroups = [
   },
 ];
 
-const services = [
-  {
-    icon: MdDeveloperMode,
-    title: "Web Development",
-    description:
-      "Building complete, production-ready web applications with Next.js and React. I also understand how the back end works, so I integrate smoothly with any API team and speak their language when designing data flows.",
-  },
-  {
-    icon: FaLaptopCode,
-    title: "Front-End Development",
-    description:
-      "Developing fast, responsive interfaces with React, Next.js (App Router) and TypeScript. Typed, reusable components styled with Tailwind CSS, shadcn/ui, Radix UI or Material UI.",
-  },
-  {
-    icon: MdDashboard,
-    title: "Dashboards & Admin Panels",
-    description:
-      "Data-heavy dashboards, ERP and back-office web clients: interactive charts, filterable tables, calendars, and Excel and PDF exports that turn raw data into decisions.",
-  },
-  {
-    icon: FaMapMarkedAlt,
-    title: "GIS Integration",
-    description:
-      "Integrating interactive maps into web apps with the ArcGIS Maps SDK and React Leaflet — map layers, markers, spatial data visualization and location-based features built right into your dashboards.",
-  },
-  {
-    icon: CiPlug1,
-    title: "API Integration & Real-Time",
-    description:
-      "Connecting apps to external services with Axios and TanStack Query — caching, retries and optimistic updates — plus live features like chat and notifications over SignalR and Socket.IO.",
-  },
-  {
-    icon: MdOutlineDesignServices,
-    title: "UI/UX Design",
-    description:
-      "Crafting intuitive, visually engaging interfaces in Figma, from wireframes to a finished design system, making sure every element serves the user experience.",
-  },
-  {
-    icon: MdTranslate,
-    title: "Multilingual & RTL Websites",
-    description:
-      "Shipping Arabic and English experiences with next-intl and i18next, including full right-to-left layouts, localized routing and locale-aware formatting.",
-  },
-  {
-    icon: BsMagic,
-    title: "Web Animations",
-    description:
-      "Bringing websites to life with GSAP scroll-driven animations and Framer Motion transitions that make the experience more engaging without hurting performance.",
-  },
-  {
-    icon: AiFillThunderbolt,
-    title: "Performance Optimization",
-    description:
-      "Improving speed and Core Web Vitals through server rendering, code splitting, image optimization and smart data caching for faster load times and better SEO.",
-  },
-  {
-    icon: GiMagnifyingGlass,
-    title: "Testing & Maintenance",
-    description:
-      "Keeping projects reliable with Vitest and React Testing Library, Storybook-documented components, CI with GitHub Actions, and ongoing updates, fixes and enhancements.",
-  },
+// In the order of `services.items` in the dictionaries.
+const icons = [
+  MdDeveloperMode,
+  FaLaptopCode,
+  MdDashboard,
+  FaMapMarkedAlt,
+  CiPlug1,
+  MdOutlineDesignServices,
+  MdTranslate,
+  BsMagic,
+  AiFillThunderbolt,
+  GiMagnifyingGlass,
 ];
 
-export default function Services() {
+export default function Services({ locale }) {
+  const t = getDictionary(locale);
+  const services = t.services.items.map(([title, description], index) => ({
+    icon: icons[index],
+    title,
+    description,
+  }));
+
   return (
-    <Reveal
-      groups={revealGroups}
-      className="xl:max-w-6xl lg:max-w-4xl md:max-w-3xl max-w-md mx-auto p-4 space-y-5"
-    >
+    <Reveal groups={revealGroups} className="page-shell space-y-5 py-10">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 justify-between">
         <div className="col-span-1 md:col-span-1 gap-5  ">
-          <aside className="com-card col-span-1 lg:sticky lg:top-16 lg:h-fit">
+          <aside className="com-card col-span-1 lg:sticky lg:top-24 lg:h-fit">
             <ul className="flex flex-col justify-between  gap-10">
               {services.map(({ icon: Icon, title }) => (
                 <li key={title} className=" flex justify-between gap-3">
@@ -157,8 +113,8 @@ export default function Services() {
           <div className="text-center m-5">
             <div className="flex gap-3 justify-between items-center">
               <Image src={star} alt="" />
-              <h1 className="xl:text-7xl lg:text-6xl md:text-5xl text-4xl font-semibold">
-                MY OFFERINGS{" "}
+              <h1 className="font-heading xl:text-7xl lg:text-6xl md:text-5xl text-4xl font-semibold">
+                {t.services.title}
               </h1>
               <Image src={star} alt="" />
             </div>
@@ -181,19 +137,20 @@ export default function Services() {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 row3  ">
         <div className="com-card animate-late col-span-1  xl:col-span-1 group">
           <InterfaceComp
-            title="credentials"
-            about="MORE ABOUT ME"
+            title={t.cards.credentials}
+            locale={locale}
+            about={t.cards.credentialsKicker}
             path="credentials"
             img={signature}
           />
           <div className="shine-effect"></div>
         </div>
         <div className="com-card col-span-1 md:col-span-1 xl:col-span-2 overflow-hidden animate-late group">
-          <WorkTogether />
+          <WorkTogether locale={locale} t={t.cards} />
           <div className="shine-effect"></div>
         </div>
         <div className="com-card h-full animate-late col-span-1 md:col-span-2 xl:col-span-1 group">
-          <InterfaceConnect />
+          <InterfaceConnect t={t.cards} />
           <div className="shine-effect"></div>
         </div>
       </div>

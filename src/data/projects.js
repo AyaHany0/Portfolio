@@ -21,6 +21,13 @@ import multiVendorStorefront from "../assets/projects/multi-vendor-storefront.pn
 import streakIt from "../assets/projects/streak-it.png";
 import jobSearchApi from "../assets/projects/job-search-api.png";
 import asklyApi from "../assets/projects/askly-api.png";
+import nidaa from "../assets/projects/nidaa.png";
+import stackverse from "../assets/projects/stackverse.png";
+import horizonAcademy from "../assets/projects/horizon-academy.png";
+import veraya from "../assets/projects/veraya.png";
+import nasal from "../assets/projects/nasal.png";
+import { projectsAr } from "./projects.ar";
+import { proposals } from "./proposals";
 
 /**
  * Single source of truth for the works grid, the /works/[slug] case studies and
@@ -37,6 +44,11 @@ import asklyApi from "../assets/projects/askly-api.png";
  * "bazel." carries a trailing period that no slugify helper should have to
  * guess at. A changed slug is a broken URL, so it is written out once here.
  *
+ * `extraLinks` is optional: more live URLs, for a project with several apps.
+ *
+ * `placeholderImg: true` marks a project with no real screenshot. Its card draws
+ * a typographic cover from the stack instead, and its case study skips the image.
+ *
  * `verified: false` marks copy that was inferred rather than confirmed by Aya.
  */
 export const projects = [
@@ -49,10 +61,13 @@ export const projects = [
     summary:
       "An Arabic operations platform for managing Hajj camps, pilgrim housing and field work across Mina and Arafat.",
     overview: [
-      "Tanseiq is the operations system that service companies, consultants and administrators use to coordinate Hajj camps in the holy sites. It covers camp readiness and handover, tent and bed allocation for pilgrims, utility follow-up, field reports, notifications and support tickets, with role-based access for every user type.",
+      "Tanseiq is the operations system that service companies, consultants and administrators use to coordinate Hajj camps in the holy sites. It covers camp readiness and handover, tent and bed allocation for pilgrims, rental contracts, utility follow-up, field reports, notifications and support tickets, with role-based access for every user type.",
       "The front end is a React 19 and TypeScript single-page app built with Vite and Tailwind CSS. Camp and tent maps run on the ArcGIS Maps SDK, data flows through a shared set of typed hooks over Axios, and dashboards combine Recharts, Plotly and pivot tables with Excel and PDF export.",
     ],
     contributions: [
+      "Built digital rental contracts for the 1448 season: a right-to-left contract editor with templates, version history with word-level diffs, multi-party signing, A4 PDF export, and a public page that verifies a contract from its QR code.",
+      "Cut the first-visit download of the statistics pages by more than 85% (about 1.6 MB to under 200 KB gzipped) and of the camps map by 66%, by tracing a shared dependency that pulled the whole of Plotly into every chart page.",
+      "Redesigned the GIS decision centre, with its key indicators, data-health and maps workspace pages, on shared tabs, cards and tables.",
       "Built the Tents Map dashboard for pilgrim housing: an ArcGIS map of Mina slices and tents, bed occupancy, a pilgrims data table, and actions to add, edit, swap, accommodate and remove pilgrims.",
       "Built bulk pilgrim import from Excel — parsing with SheetJS, a preview-and-confirm step, then upload — plus Excel export across the camp review and report pages.",
       "Built workflow pages end to end, including Camps Handover, the Hajj Allocation phases, Receipt Reports, Site Download Requests and Team Work member management.",
@@ -77,7 +92,7 @@ export const projects = [
       "Radix UI",
       "Axios",
       "SignalR",
-      "i18next",
+      "Tiptap",
       "Recharts",
       "Plotly",
       "SheetJS",
@@ -86,6 +101,132 @@ export const projects = [
       "GitHub Actions",
     ],
     liveUrl: "https://sjctanseiq.com",
+    repoUrl: null,
+    verified: true,
+  },
+  {
+    slug: "nidaa",
+    title: "Nidaa Dashboard",
+    category: "Client work",
+    img: nidaa,
+    imageAlt: "Nidaa admin dashboard statistics page",
+    summary:
+      "An Arabic-first staff dashboard for a Saudi app that announces funeral prayers and mosque news.",
+    overview: [
+      "Nidaa tells people about funeral prayers and news at the mosques they follow. The dashboard is where admins, imams and their deputies review posts, handle reports, manage mosques and teams, and keep the mosque directory accurate. It runs in Arabic and English, in light and dark, and has not launched yet.",
+      "It is a Next.js and strict TypeScript app. The browser only talks to a backend-for-frontend, which keeps the tokens in httpOnly cookies, refreshes them and checks every write for CSRF. API types are generated from the backend's OpenAPI document.",
+    ],
+    contributions: [
+      "Built most of the admin area: users, mosques, regions, posts, reports, audit log, statistics, settings, content and data imports, on one generic data table.",
+      "Built the moderation pages for imam claims, mosque suggestions and cemeteries, with approve, reject and merge flows.",
+      "Built token refresh with a single retry in the proxy, and CSRF checks on every write.",
+      "Built a mock of the whole admin API, with contract tests that check every mocked answer against the OpenAPI document.",
+      "Added a Playwright regression matrix covering every role in both languages and themes, plus an axe WCAG 2.1 AA pass over every page, and fixed what they found.",
+    ],
+    soloFeature: null,
+    tech: ["react", "nextjs", "typescript", "tailwind"],
+    stack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "TanStack Query 5",
+      "TanStack Table",
+      "next-intl",
+      "React Hook Form + Zod",
+      "MapLibre GL",
+      "OpenAPI types",
+      "Vitest",
+      "Playwright",
+      "axe-core",
+    ],
+    liveUrl: null,
+    repoUrl: null,
+    verified: true,
+  },
+  {
+    slug: "stackverse",
+    title: "StackVerse Academy",
+    category: "Full-stack platform",
+    img: stackverse,
+    imageAlt: "StackVerse student dashboard with lessons and quizzes",
+    summary:
+      "A full-stack platform for a programming academy: a back office for staff, and a learning site for students and parents.",
+    overview: [
+      "StackVerse runs an academy end to end. Staff manage students, groups, schedules, attendance, subscriptions, payments, expenses, sales leads and reports. Students watch recorded lessons and take quizzes, and parents follow their child's attendance and progress.",
+      "It is a TypeScript monorepo: an Express 5 API on PostgreSQL with Drizzle ORM, and two Next.js 16 apps, sharing Zod schemas and permission codes. Everything runs in Arabic and English.",
+    ],
+    contributions: [
+      "Built the whole product solo: database, API, staff app and public site.",
+      "Designed role-based access enforced by the API on every route, and an append-only audit log written in the same transaction as each change.",
+      "Built the subscription and payment engine: packages, renewals, credit, refunds, discounts and private lessons.",
+      "Built rotating refresh tokens with reuse detection, keeping access tokens in memory only.",
+      "Built the student and parent areas, with lesson recordings, quizzes, attendance and parent accounts linked by code.",
+      "Covered it with more than 4,000 automated tests, plus browser, visual and accessibility checks in CI.",
+    ],
+    soloFeature: null,
+    tech: ["react", "nextjs", "typescript", "node", "tailwind"],
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "TanStack Query 5",
+      "TanStack Table",
+      "Recharts",
+      "GSAP",
+      "Three.js",
+      "Express 5",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Zod",
+      "Vitest",
+      "Playwright",
+      "GitHub Actions",
+    ],
+    liveUrl: "https://stackverse-three.vercel.app",
+    extraLinks: [
+      { label: "View staff app", url: "https://stackverse-academy.vercel.app" },
+    ],
+    repoUrl: null,
+    verified: true,
+  },
+  {
+    slug: "nasal",
+    title: "Nasal | نَسأل",
+    category: "My own product",
+    img: nasal,
+    imageAlt: "Nasal, a daily dua companion, on two phones",
+    summary:
+      "A free Arabic web app for daily dua: keep your duas in one place, pray through them each day, and ask loved ones to pray for you.",
+    overview: [
+      'Nasal (نَسأل, "we ask") is a quiet space for dua. People save the duas on their mind, go through a short session every day, mark the ones that were answered, and send a link so friends can pray for them. It needs no sign-up and has no ads.',
+      "It is a mobile-first Next.js 16 app in TypeScript on Supabase, with anonymous sessions, light and dark themes, and Egyptian Arabic copy that addresses each person as they choose.",
+    ],
+    contributions: [
+      "Built the product from brand and logo to database and launch.",
+      "Built an AI writing helper on the Gemini API that turns a feeling into a simple dua, with daily limits, structured output and fallback between API keys.",
+      "Added a safety check that catches signs of self-harm before any text reaches the AI, and shows mental health hotlines instead.",
+      "Built shareable request links that count how many people prayed without showing who they are.",
+      "Built an anonymous community feed with reporting and daily posting limits, and protected user data with Postgres row-level security.",
+    ],
+    soloFeature: null,
+    tech: ["react", "nextjs", "typescript", "tailwind"],
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript 5",
+      "Tailwind CSS 4",
+      "Supabase",
+      "PostgreSQL",
+      "Gemini API",
+      "next-intl 4",
+      "next-themes",
+      "Framer Motion",
+    ],
+    liveUrl: "https://nasal-dua.vercel.app",
     repoUrl: null,
     verified: true,
   },
@@ -107,6 +248,7 @@ export const projects = [
       "Connected the navbar notification bell to the notifications API and a SignalR hub, with an unread badge, typed toasts per notification type, automatic reconnect and a polling fallback.",
       "Built field-level content localisation: LocalizedInput and LocalizedTextarea components and a shared translations dialog that save every language of an entity without wiping untouched locales.",
       "Fixed Arabic, Indonesian and RTL rendering in the shared table and pagination components, and sent the active language on every API call.",
+      "Localised mosque features in the edit dialog, and made booking notifications open the right mosque's orders tab.",
     ],
     soloFeature: {
       title: "Live support chat",
@@ -127,6 +269,83 @@ export const projects = [
       "Recharts 3",
     ],
     liveUrl: "https://qurrat-ayni.vercel.app",
+    repoUrl: null,
+    verified: true,
+  },
+  {
+    slug: "veraya",
+    title: "VERAYA",
+    category: "My own product",
+    img: veraya,
+    imageAlt: "Demo skincare store running on VERAYA",
+    summary:
+      "A multi-tenant e-commerce platform that gives small Egyptian businesses their own online store. In development.",
+    overview: [
+      "VERAYA hosts many stores in one system. Each store has its own products, orders, shipping prices and look, while its data stays isolated from the others. Owners run their store from a phone-first admin, and a platform panel handles trials, payments and the store lifecycle.",
+      "It is a Turborepo monorepo in TypeScript: Next.js for the storefront and marketing site, React and Vite for the two admin apps, and an Express 5 API on PostgreSQL with Prisma. A store's design is saved as data, so changing it never needs new code.",
+    ],
+    contributions: [
+      "Built the platform solo, from the data model to the five apps.",
+      "Built the multi-tenant foundation, with every store-owned table reached through a store-scoped database client.",
+      "Built the catalogue, cart and cash-on-delivery checkout, with every price calculated by the server and shipping set per governorate.",
+      "Built a design library of interchangeable storefront sections, and a live moodboard where clients approve their store's look.",
+      "Built owner reports, cookie-free visitor counts and product recommendations.",
+    ],
+    soloFeature: null,
+    tech: ["react", "nextjs", "typescript", "node", "tailwind"],
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "Vite",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "TanStack Query 5",
+      "React Hook Form",
+      "Zod",
+      "Express 5",
+      "Prisma 7",
+      "PostgreSQL",
+      "Turborepo",
+      "Vitest",
+      "Supertest",
+    ],
+    liveUrl: null,
+    repoUrl: null,
+    verified: true,
+  },
+  {
+    slug: "horizon-academy",
+    title: "Horizon Academy",
+    category: "Client work",
+    img: horizonAcademy,
+    imageAlt: "Horizon Academy programs page",
+    summary:
+      "A bilingual training platform where learners join courses, workshops and diplomas, and staff run rounds, attendance and certificates.",
+    overview: [
+      "Horizon Academy is an industrial training academy. Its platform covers self-paced courses, live rounds held on Google Meet, workshops and diplomas, from sign-up and enrolment to exams, attendance and certificates.",
+      "It is a Next.js app in TypeScript with Arabic and English, server actions over a REST API, TanStack Query, and React Hook Form with Zod. I joined an existing team and codebase in December 2026.",
+    ],
+    contributions: [
+      "Built the attendance screens for Google Meet lectures: sync status, manual marking, linking unmatched participants and closing a lecture's attendance.",
+      "Built the diploma admission exam for applicants, with results for admins.",
+      "Moved course search and filters to the server, and the exam clock to server time.",
+      "Added publishing rules and date checks for courses, workshops and rounds, so incomplete programs cannot go live.",
+    ],
+    soloFeature: null,
+    tech: ["react", "nextjs", "typescript", "tailwind"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "next-intl",
+      "TanStack Query 5",
+      "React Hook Form + Zod",
+      "Radix UI",
+      "Tiptap",
+      "Vitest",
+    ],
+    liveUrl: "https://horizon-academy-mena.com",
     repoUrl: null,
     verified: true,
   },
@@ -211,7 +430,7 @@ export const projects = [
       "Recharts",
       "Chart.js",
     ],
-    liveUrl: "https://testing.mathil.sa/",
+    liveUrl: "https://mathil.sa",
     repoUrl: null,
     verified: true,
   },
@@ -274,6 +493,7 @@ export const projects = [
       "Added stage-based status colours to lists, cards and detail titles, keyed on the stage's position in the pipeline rather than its editable name.",
       "Built a kanban board view with one column per stage and compact cards carrying the server's workflow buttons.",
       "Added second-level access control, so the screens inside a module follow the features its home grants.",
+      "Finished the search, live form updates and chat work a teammate had started, and made it build and match what the server expects.",
     ],
     soloFeature: {
       title: "Help Desk module",
@@ -420,6 +640,7 @@ export const projects = [
     title: "Job Search API",
     category: "Backend API",
     img: jobSearchApi,
+    placeholderImg: true,
     imageAlt: "Job Search API overview",
     summary:
       "A REST API for a job board: companies post jobs, candidates apply, HR reviews applications and admins moderate.",
@@ -459,6 +680,7 @@ export const projects = [
     title: "Askly API",
     category: "Backend API",
     img: asklyApi,
+    placeholderImg: true,
     imageAlt: "Askly API overview",
     summary:
       "The backend for an anonymous-messaging app: accounts, an anonymous inbox, message reports and admin moderation.",
@@ -754,8 +976,70 @@ export const projects = [
   },
 ];
 
-export function getProjectBySlug(slug) {
-  return projects.find((project) => project.slug === slug);
+/** The home page's selected work, strongest first, with one checkable fact each. */
+const FEATURED = {
+  sjctanseiq: {
+    en: "85% smaller first download on the statistics pages",
+    ar: "تحميل أول أقل بأكثر من 85% لصفحات الإحصائيات",
+  },
+  stackverse: {
+    en: "Built solo, with more than 4,000 automated tests",
+    ar: "بنيته بمفردي، بأكثر من 4,000 اختبار آلي",
+  },
+  nidaa: {
+    en: "Every role tested in two languages and two themes",
+    ar: "كل دور مختبَر بلغتين ومظهرين",
+  },
+  "qurrat-ayni": {
+    en: "Live support chat that survives a lost connection",
+    ar: "محادثة دعم مباشرة تتحمّل انقطاع الاتصال",
+  },
+};
+
+/** Products Aya started herself. Each needs an entry in `products.js`. */
+const OWN = ["veraya", "nasal"];
+
+/** Every project with its copy in the given language. */
+export function getProjects(locale) {
+  return projects.map((project) => {
+    const proposal = proposals[project.slug][locale];
+    if (locale === "en") return { ...project, proposal };
+
+    const { extraLinks, ...copy } = projectsAr[project.slug];
+    return {
+      ...project,
+      ...copy,
+      proposal,
+      extraLinks: project.extraLinks?.map((link, index) => ({
+        ...link,
+        label: extraLinks[index],
+      })),
+    };
+  });
+}
+
+export const getProject = (locale, slug) =>
+  getProjects(locale).find((project) => project.slug === slug);
+
+export function getFeaturedProjects(locale) {
+  return Object.entries(FEATURED).map(([slug, proof]) => ({
+    ...getProject(locale, slug),
+    proof: proof[locale],
+  }));
+}
+
+export const getOwnProducts = (locale) =>
+  OWN.map((slug) => getProject(locale, slug));
+
+/** Plain HTML/CSS/JS work that predates React; the grid lists it separately. */
+export const isEarlyProject = ({ tech }) =>
+  !tech.includes("react") && !tech.includes("node");
+
+/** The case study after this one, wrapping at the end. */
+export function getNextProject(locale, slug) {
+  const all = getProjects(locale);
+  const index = all.findIndex((project) => project.slug === slug);
+  return all[(index + 1) % all.length];
 }
 
 const TECH_LABELS = {

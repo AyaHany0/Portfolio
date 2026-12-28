@@ -7,7 +7,7 @@ export default function robots() {
         userAgent: "*",
         allow: "/",
         // Placeholder route with no real content.
-        disallow: ["/blog/articles"],
+        disallow: ["/blog/articles", "/ar/blog/articles"],
       },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,

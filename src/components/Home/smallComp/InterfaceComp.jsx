@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "../../Button/Button";
+import { localePath } from "@/i18n/config";
 
 export default function InterfaceComp({
   img,
@@ -9,17 +10,15 @@ export default function InterfaceComp({
   about,
   title,
   priority = false,
+  locale,
 }) {
-  const isExternal = path.startsWith("http");
-
   /* No aria-label here, on purpose. An earlier pass added one to disambiguate
      cards that shared a title, and it broke `label-content-name-mismatch`: an
      accessible name has to contain the element's own visible text, or someone
      using voice control cannot activate the link by reading what they see. The
      duplicate titles were the real bug and were fixed at the source, so the
      visible text is already unique and makes a better name than anything
-     hand-written. The new-tab hint goes inside the link as text, so it extends
-     that name rather than replacing it. */
+     hand-written. */
   const content = (
     <>
       <div className="flex justify-center">
@@ -51,22 +50,12 @@ export default function InterfaceComp({
         </div>
         <Button className="group" />
       </div>
-      {isExternal && <span className="sr-only">(opens in a new tab)</span>}
     </>
   );
 
-  return isExternal ? (
-    <a
-      href={path}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex flex-col justify-between space-y-2"
-    >
-      {content}
-    </a>
-  ) : (
+  return (
     <Link
-      href={`/${path}`}
+      href={localePath(locale, `/${path}`)}
       className="group flex flex-col justify-between space-y-2"
     >
       {content}

@@ -2,15 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-image: linear-gradient(135deg, #151515 0%, #101010 100%);
-  color: #ffffff;
+@layer base {
+  html {
+    background-color: #101010;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply font-body text-white antialiased;
+    background-image: linear-gradient(135deg, #151515 0%, #101010 100%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Arabic letters join, so any tracking pulls the words apart, and their marks
+     need more room than the tight Latin heading line height gives. */
+  [lang="ar"] * {
+    letter-spacing: 0 !important;
+  }
+
+  html[lang="ar"] :is(h1, h2, h3) {
+    line-height: 1.4;
+  }
+
+  ::selection {
+    background-color: #5b78f6;
+    color: #000000;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+  }
 }
 
-.active {
-  color: #ffffff;
-  font-size: 1.25rem;
-  line-height: 1.8rem;
+@layer components {
+  /* One page width for every route, the navbar and the footer. */
+  .page-shell {
+    @apply mx-auto w-full max-w-6xl px-4;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-3 font-heading font-semibold transition-colors duration-300;
+  }
+
+  .btn-light {
+    @apply btn bg-white text-black hover:bg-secondary;
+  }
+
+  .btn-dark {
+    @apply btn bg-subprimary text-white hover:bg-white hover:text-black;
+  }
 }
 @layer components {
   .com-card {

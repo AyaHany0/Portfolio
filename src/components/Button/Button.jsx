@@ -11,7 +11,7 @@ export default function Button({ className = "" }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex pointer-events-none ${className}`}
+      className={`inline-flex shrink-0 pointer-events-none rtl:-scale-x-100 ${className}`}
     >
       <svg
         width={46}
