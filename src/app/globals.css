@@ -19,6 +19,12 @@
     text-wrap: balance;
   }
 
+  /* Latin file first, then the Arabic one: see fonts.js. */
+  html[lang="ar"] body {
+    --font-heading: var(--font-heading-latin), var(--font-heading-arabic);
+    --font-body: var(--font-body-latin), var(--font-body-arabic);
+  }
+
   /* Arabic letters join, so any tracking pulls the words apart, and their marks
      need more room than the tight Latin heading line height gives. */
   [lang="ar"] * {
@@ -102,7 +108,9 @@
      Animating transform/opacity also lets the compositor rasterize the blurred
      gradient once and just move that layer, instead of re-blurring each frame. */
   transform: skewX(-50deg) translateX(0);
-  transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+  transition:
+    transform 0.8s ease-out,
+    opacity 0.8s ease-out;
   opacity: 0;
 }
 
