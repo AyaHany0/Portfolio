@@ -171,7 +171,7 @@ export default function Credentials({ locale }) {
               {t.experience}
             </h2>
             {t.jobs.map((job) => (
-              <Entry key={job.date} {...job} />
+              <Entry key={job.title + job.place} {...job} />
             ))}
           </section>
           <section className="flex flex-col gap-8">
@@ -179,7 +179,7 @@ export default function Credentials({ locale }) {
               {t.education}
             </h2>
             {t.studies.map((study) => (
-              <Entry key={study.date} {...study} />
+              <Entry key={study.title + study.place} {...study} />
             ))}
           </section>
           <section className="flex flex-col gap-6">

@@ -96,7 +96,7 @@ export default function About({ locale }) {
             {t.about.experience}
           </h2>
           {t.about.jobs.map((entry) => (
-            <Entry key={entry[0]} entry={entry} />
+            <Entry key={entry.join()} entry={entry} />
           ))}
         </div>
         <div className="animate-mid flex flex-col gap-5 com-card">
@@ -104,7 +104,7 @@ export default function About({ locale }) {
             {t.about.education}
           </h2>
           {t.about.studies.map((entry) => (
-            <Entry key={entry[0]} entry={entry} />
+            <Entry key={entry.join()} entry={entry} />
           ))}
         </div>
       </div>

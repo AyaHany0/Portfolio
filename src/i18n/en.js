@@ -132,6 +132,7 @@ const en = {
     education: "Education",
     jobs: [
       ["Mar 2025 - Present", "Front-End Developer", "Mdarj"],
+      ["Nov 2026 - Present", "Front-End Instructor", "Shababna Initiative"],
       ["Aug 2024 - Nov 2024", "Front-End Developer", "Web Masters"],
     ],
     studies: [
@@ -257,6 +258,12 @@ const en = {
           "Qurrat Ayni: live support chat, notifications and content in three languages.",
           "Horizon Academy, Odoo ERP client, Help Plus and Mathil: attendance, help desk, ratings and compliance features.",
         ],
+      },
+      {
+        date: "2026/11 – Present",
+        title: "Front-End Instructor",
+        place: "Shababna Initiative",
+        text: "I teach front-end development with React to two groups, about 15 active students in total. I took the course over midway and carried on from there.",
       },
       {
         date: "2024/08 – 2024/11",
